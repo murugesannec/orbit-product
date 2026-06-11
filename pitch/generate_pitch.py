@@ -1,6 +1,6 @@
 """
-InstituteOS — Investor Pitch Deck
-Seed Round 2026
+Orbit — AI Lead Conversion Platform
+Investor Pitch Deck · Seed Round 2026
 """
 
 from pptx import Presentation
@@ -121,63 +121,98 @@ def s1_cover(prs):
     # Left glow strip
     box(slide, 0, 0, Inches(0.1), H, fill=BLUE, lc=BLUE)
 
-    # Main headline — "Institute"
-    t(slide, "Institute", Inches(0.7), Inches(1.6), Inches(8), Inches(1.5),
-      size=Pt(80), bold=True, color=WHITE)
-    # "OS" in blue
-    t(slide, "OS", Inches(6.05), Inches(1.6), Inches(3), Inches(1.5),
-      size=Pt(80), bold=True, color=BLUE)
+    # Main headline — "Orbit"
+    t(slide, "Orbit", Inches(0.7), Inches(1.5), Inches(7), Inches(1.6),
+      size=Pt(96), bold=True, color=WHITE)
+
+    # Edition sub-brand pill
+    rbox(slide, Inches(0.72), Inches(3.1), Inches(2.2), Inches(0.38),
+         fill=BLUE, lc=BLUE)
+    t(slide, "  Edu Edition  ·  Starting with EdTech", Inches(0.74), Inches(3.14),
+      Inches(2.2), Inches(0.32), size=Pt(9), bold=True, color=WHITE)
 
     # Tagline
-    t(slide, "The AI-Powered Revenue Engine for Training Institutes",
-      Inches(0.7), Inches(3.15), Inches(8.5), Inches(0.6),
-      size=Pt(20), color=TEAL)
+    t(slide, "AI Lead Conversion Platform",
+      Inches(0.7), Inches(3.65), Inches(8.5), Inches(0.55),
+      size=Pt(22), bold=True, color=TEAL)
 
     # Sub-tagline
-    t(slide, "Turn leads into enrolled students — automatically.",
-      Inches(0.7), Inches(3.75), Inches(8), Inches(0.45),
-      size=Pt(14), color=LTGRAY)
+    t(slide, "For every high-touch B2C sales business — starting with training institutes,\nexpanding to real estate, healthcare, insurance, and beyond.",
+      Inches(0.7), Inches(4.22), Inches(8.2), Inches(0.72),
+      size=Pt(12), color=LTGRAY)
 
     # Divider
-    glow_line(slide, Inches(0.7), Inches(4.35), Inches(4), BLUE)
+    glow_line(slide, Inches(0.7), Inches(5.05), Inches(4.2), BLUE)
 
-    # Seed round badge
-    rbox(slide, Inches(0.7), Inches(4.65), Inches(2.2), Inches(0.45),
+    # Badges row
+    rbox(slide, Inches(0.7), Inches(5.28), Inches(2.2), Inches(0.45),
          fill=BORDER, lc=BLUE, lw=Pt(1))
-    c(slide, "SEED ROUND  ·  2026", Inches(0.7), Inches(4.68), Inches(2.2), Inches(0.38),
+    c(slide, "SEED ROUND  ·  2026", Inches(0.7), Inches(5.31), Inches(2.2), Inches(0.38),
       size=Pt(9.5), bold=True, color=BLUE)
 
-    rbox(slide, Inches(3.1), Inches(4.65), Inches(1.8), Inches(0.45),
+    rbox(slide, Inches(3.1), Inches(5.28), Inches(1.8), Inches(0.45),
          fill=BLUE, lc=BLUE)
-    c(slide, "$ 500 K", Inches(3.1), Inches(4.68), Inches(1.8), Inches(0.38),
+    c(slide, "$ 500 K", Inches(3.1), Inches(5.31), Inches(1.8), Inches(0.38),
       size=Pt(11), bold=True, color=WHITE)
 
-    # Right panel — product feature preview
-    px = Inches(9.5)
-    rbox(slide, px, Inches(1.0), Inches(3.55), Inches(5.75),
+    # Right panel — platform editions preview
+    px = Inches(9.2)
+    rbox(slide, px, Inches(0.88), Inches(3.88), Inches(6.22),
          fill=CARD, lc=BORDER, lw=Pt(1))
-    c(slide, "LIVE PRODUCT", px, Inches(1.12), Inches(3.55), Inches(0.28),
+    c(slide, "THE PLATFORM", px, Inches(1.0), Inches(3.88), Inches(0.28),
       size=Pt(7.5), bold=True, color=MIDGRAY)
 
-    features = [
-        ("🎯  AI Lead Scoring",         "HOT / WARM / COLD  ·  ONNX model",    BLUE),
-        ("💬  AI Content Engine",        "WhatsApp · Email · Call Script · SMS", TEAL),
-        ("📊  Sales Dashboard",          "Pipeline · KPIs · Forecasts",          ORANGE),
-        ("🎓  Student Journey",          "Batch · Attendance · Certificates",    PURPLE),
-        ("📁  Recording Pipeline",       "Teams → Drive  ·  Auto-organised",     GREEN),
-        ("📋  Placement Engine",         "Readiness · Jobs · Outcomes",          LTGRAY),
+    # AI Core block
+    rbox(slide, px + Inches(0.18), Inches(1.38), Inches(3.52), Inches(0.88),
+         fill=BLUE, lc=BLUE)
+    c(slide, "AI CORE  (C-Orbit engine)", px + Inches(0.18), Inches(1.42), Inches(3.52), Inches(0.3),
+      size=Pt(9), bold=True, color=WHITE)
+    c(slide, "Lead scoring · Content gen · Call Intelligence · WhatsApp",
+      px + Inches(0.18), Inches(1.7), Inches(3.52), Inches(0.48),
+      size=Pt(8), color=RGBColor(0xC8, 0xDF, 0xFF))
+
+    # Edition boxes
+    editions = [
+        ("Orbit Edu",    "Training\nInstitutes", "LIVE",    GREEN,  BLUE),
+        ("Orbit Realty", "Real\nEstate",          "2027",    ORANGE, CARD2),
+        ("Orbit Health", "Healthcare\nClinics",   "2027",    TEAL,   CARD2),
     ]
-    fy = Inches(1.52)
+    ew = Inches(1.08)
+    ex = px + Inches(0.18)
+    for name, vertical, status, accent, fill_e in editions:
+        rbox(slide, ex, Inches(2.45), ew, Inches(1.55), fill=fill_e, lc=accent, lw=Pt(1.2))
+        glow_line(slide, ex, Inches(2.45), ew, accent)
+        c(slide, name, ex, Inches(2.55), ew, Inches(0.32), size=Pt(8), bold=True, color=accent)
+        c(slide, vertical, ex, Inches(2.88), ew, Inches(0.45), size=Pt(8), color=LTGRAY)
+        rbox(slide, ex + Inches(0.08), Inches(3.72), ew - Inches(0.16), Inches(0.22),
+             fill=accent, lc=accent)
+        c(slide, status, ex + Inches(0.08), Inches(3.73), ew - Inches(0.16), Inches(0.2),
+          size=Pt(7), bold=True, color=WHITE)
+        ex += ew + Inches(0.18)
+
+    # Expansion hint
+    c(slide, "+ Insure · Auto · Events  →  2028+",
+      px + Inches(0.18), Inches(4.12), Inches(3.52), Inches(0.28),
+      size=Pt(8), color=MIDGRAY)
+
+    # AI features list
+    features = [
+        ("Lead Scoring",    "HOT / WARM / COLD  ·  ONNX model",    BLUE),
+        ("Content Engine",  "WhatsApp · Email · Call Script · SMS", TEAL),
+        ("Call Intelligence","Whisper + GPT-4o coaching",           PURPLE),
+        ("Dashboard",       "Pipeline · KPIs · AI forecasts",       ORANGE),
+    ]
+    fy = Inches(4.55)
     for icon_title, detail, accent in features:
-        rbox(slide, px + Inches(0.18), fy, Inches(3.2), Inches(0.68),
+        rbox(slide, px + Inches(0.18), fy, Inches(3.52), Inches(0.6),
              fill=CARD2, lc=BORDER, lw=Pt(0.6))
-        box(slide, px + Inches(0.18), fy, Inches(0.06), Inches(0.68),
+        box(slide, px + Inches(0.18), fy, Inches(0.06), Inches(0.6),
             fill=accent, lc=accent)
-        t(slide, icon_title, px + Inches(0.32), fy + Inches(0.07),
-          Inches(3.0), Inches(0.3), size=Pt(9.5), bold=True, color=WHITE)
-        t(slide, detail, px + Inches(0.32), fy + Inches(0.37),
-          Inches(3.0), Inches(0.28), size=Pt(8), color=LTGRAY)
-        fy += Inches(0.82)
+        t(slide, icon_title, px + Inches(0.32), fy + Inches(0.06),
+          Inches(3.3), Inches(0.28), size=Pt(9), bold=True, color=WHITE)
+        t(slide, detail, px + Inches(0.32), fy + Inches(0.32),
+          Inches(3.3), Inches(0.24), size=Pt(8), color=LTGRAY)
+        fy += Inches(0.68)
 
     # Footer
     t(slide, "murugesannec@gmail.com  ·  Confidential", Inches(0.7), Inches(7.1),
@@ -252,18 +287,16 @@ def s3_solution(prs):
     box(slide, 0, 0, Inches(0.1), Inches(1.05), fill=BLUE, lc=BLUE)
     t(slide, "The Solution", Inches(0.25), Inches(0.1), Inches(5), Inches(0.52),
       size=Pt(28), bold=True, color=WHITE)
-    t(slide, "One AI-powered platform built specifically for training institutes",
+    t(slide, "One AI platform, multiple verticals — starting with training institutes",
       Inches(0.25), Inches(0.62), Inches(11), Inches(0.38),
       size=Pt(13), color=LTGRAY)
 
     # Central product identity
     rbox(slide, Inches(0.3), Inches(1.15), Inches(5.2), Inches(1.3),
          fill=BLUE, lc=BLUE)
-    t(slide, "Institute", Inches(0.55), Inches(1.22), Inches(3.0), Inches(0.8),
+    t(slide, "Orbit", Inches(0.55), Inches(1.22), Inches(4.5), Inches(0.8),
       size=Pt(44), bold=True, color=WHITE)
-    t(slide, "OS", Inches(3.4), Inches(1.22), Inches(1.5), Inches(0.8),
-      size=Pt(44), bold=True, color=RGBColor(0xD6, 0xE8, 0xFD))
-    t(slide, "The Operating System for Training Institutes",
+    t(slide, "The AI Lead Conversion Platform",
       Inches(0.55), Inches(2.0), Inches(5.0), Inches(0.38),
       size=Pt(11), color=RGBColor(0xC8, 0xDF, 0xFD))
 
@@ -307,6 +340,72 @@ def s3_solution(prs):
               size=Pt(7), bold=True, color=WHITE)
             lx += Inches(1.16)
         px += pw + Inches(0.2)
+
+
+# ── Slide 3b: Platform Architecture ──────────────────────────────────────────
+
+def s3b_platform(prs):
+    slide = blank(prs)
+    fill_bg(slide)
+
+    box(slide, 0, 0, W, Inches(1.05), fill=RGBColor(0x0A, 0x18, 0x30), lc=BG)
+    box(slide, 0, 0, Inches(0.1), Inches(1.05), fill=BLUE, lc=BLUE)
+    t(slide, "Platform Architecture", Inches(0.25), Inches(0.1), Inches(7), Inches(0.52),
+      size=Pt(28), bold=True, color=WHITE)
+    t(slide, "One AI engine. Multiple vertical editions. Compounding data moat.",
+      Inches(0.25), Inches(0.62), Inches(11), Inches(0.38),
+      size=Pt(13), color=LTGRAY)
+
+    # Orbit brand — top center
+    rbox(slide, Inches(4.3), Inches(1.18), Inches(4.9), Inches(0.8),
+         fill=BLUE, lc=BLUE)
+    c(slide, "ORBIT  — AI Lead Conversion Platform", Inches(4.3), Inches(1.24),
+      Inches(4.9), Inches(0.62), size=Pt(14), bold=True, color=WHITE)
+
+    # C-Orbit AI engine block
+    rbox(slide, Inches(4.6), Inches(2.18), Inches(4.3), Inches(1.9),
+         fill=RGBColor(0x0A, 0x22, 0x3A), lc=TEAL, lw=Pt(2))
+    glow_line(slide, Inches(4.6), Inches(2.18), Inches(4.3), TEAL)
+    c(slide, "C-Orbit  AI Engine", Inches(4.6), Inches(2.28), Inches(4.3), Inches(0.38),
+      size=Pt(12), bold=True, color=TEAL)
+    ai_items = ["Lead Scoring (ONNX)", "Content Engine (GPT-4o)", "Call Intelligence (Whisper)", "WhatsApp Automation"]
+    aiy = Inches(2.72)
+    for ai in ai_items:
+        t(slide, f"  ·  {ai}", Inches(4.75), aiy, Inches(4.0), Inches(0.28),
+          size=Pt(9), color=LTGRAY)
+        aiy += Inches(0.28)
+
+    # Vertical edition boxes
+    editions = [
+        ("Orbit Edu", "Training Institutes", "LIVE · Credo anchor", GREEN),
+        ("Orbit Realty", "Real Estate Agencies", "Q1 2027", ORANGE),
+        ("Orbit Health", "Clinics & Hospitals", "Q3 2027", TEAL),
+        ("Orbit Insure", "Insurance Advisors", "2028", PURPLE),
+    ]
+    ex = Inches(0.3)
+    ew = Inches(3.1)
+    for i, (name_e, desc_e, eta, accent) in enumerate(editions):
+        ey = Inches(1.18) + i * Inches(1.52)
+        rbox(slide, ex, ey, ew, Inches(1.35), fill=CARD, lc=accent, lw=Pt(1.5))
+        glow_line(slide, ex, ey, ew, accent)
+        t(slide, name_e, ex + Inches(0.18), ey + Inches(0.12), ew - Inches(0.3), Inches(0.35),
+          size=Pt(13), bold=True, color=WHITE)
+        t(slide, desc_e, ex + Inches(0.18), ey + Inches(0.5), ew - Inches(0.3), Inches(0.3),
+          size=Pt(9.5), color=LTGRAY)
+        rbox(slide, ex + Inches(0.18), ey + Inches(0.88), ew - Inches(0.36), Inches(0.28),
+             fill=accent, lc=accent)
+        c(slide, eta, ex + Inches(0.18), ey + Inches(0.9), ew - Inches(0.36), Inches(0.24),
+          size=Pt(8), bold=True, color=WHITE)
+
+    # Arrows from Orbit brand → editions + engine
+    box(slide, Inches(3.4), Inches(1.56), Inches(0.9), Pt(1.5), fill=BORDER, lc=BORDER)
+
+    # Bottom note — expansion hint
+    rbox(slide, Inches(0.3), Inches(7.08), W - Inches(0.6), Inches(0.4),
+         fill=CARD2, lc=BORDER)
+    c(slide, "Expansion pipeline: Orbit Auto  ·  Orbit Events  ·  Orbit Finance  — same AI, new verticals",
+      Inches(0.3), Inches(7.12), W - Inches(0.6), Inches(0.32),
+      size=Pt(9.5), color=MIDGRAY)
 
 
 # ── Slide 4: How It Works ──────────────────────────────────────────────────────
@@ -507,7 +606,7 @@ def s6_traction(prs):
       size=Pt(11), color=LTGRAY, align=PP_ALIGN.CENTER)
 
     # What they use
-    t(slide, "What they run on InstituteOS today:",
+    t(slide, "What they run on Orbit today:",
       Inches(0.5), Inches(3.32), Inches(5.4), Inches(0.3),
       size=Pt(10), bold=True, color=GREEN, align=PP_ALIGN.CENTER)
 
@@ -573,7 +672,7 @@ def s7_market(prs):
     box(slide, 0, 0, Inches(0.1), Inches(1.05), fill=ORANGE, lc=ORANGE)
     t(slide, "Market Opportunity", Inches(0.25), Inches(0.1), Inches(7), Inches(0.52),
       size=Pt(28), bold=True, color=WHITE)
-    t(slide, "A massive underserved market — no AI-native CRM exists for training institutes today",
+    t(slide, "Every high-touch B2C sales business runs on WhatsApp + Excel. We're changing that.",
       Inches(0.25), Inches(0.62), Inches(11), Inches(0.38),
       size=Pt(13), color=LTGRAY)
 
@@ -751,7 +850,7 @@ def s9_competitive(prs):
     box(slide, 0, 0, Inches(0.1), Inches(1.05), fill=TEAL, lc=TEAL)
     t(slide, "Competitive Landscape", Inches(0.25), Inches(0.1), Inches(7), Inches(0.52),
       size=Pt(28), bold=True, color=WHITE)
-    t(slide, "We occupy the white space — high AI capability, built specifically for training institutes",
+    t(slide, "We occupy the white space — high AI capability, built for high-touch B2C sales verticals",
       Inches(0.25), Inches(0.62), Inches(11), Inches(0.38),
       size=Pt(13), color=LTGRAY)
 
@@ -814,9 +913,9 @@ def s9_competitive(prs):
          fill=GREEN, lc=GREEN)
     c(slide, "★", ox - Inches(0.18), oy - Inches(0.2), Inches(0.36), Inches(0.36),
       size=Pt(14), bold=True, color=WHITE)
-    t(slide, "InstituteOS", ox + Inches(0.24), oy - Inches(0.18), Inches(1.8), Inches(0.28),
+    t(slide, "Orbit", ox + Inches(0.24), oy - Inches(0.18), Inches(1.8), Inches(0.28),
       size=Pt(11), bold=True, color=GREEN)
-    t(slide, "AI-native · institute-specific", ox + Inches(0.24), oy + Inches(0.1),
+    t(slide, "AI-native · vertical-specific", ox + Inches(0.24), oy + Inches(0.1),
       Inches(1.8), Inches(0.22), size=Pt(8), color=LTGRAY)
 
     # Right — why we win
@@ -826,7 +925,7 @@ def s9_competitive(prs):
       size=Pt(9), bold=True, color=MIDGRAY)
 
     reasons = [
-        ("Purpose-built", "Every feature designed for\ntraining institute workflows", GREEN),
+        ("Purpose-built", "Every feature designed for\nhigh-touch B2C sales workflows", GREEN),
         ("AI-native", "AI isn't a bolt-on — it's in\nevery part of the product", PURPLE),
         ("WhatsApp-first", "Outreach where institutes\nalready work", TEAL),
         ("Data moat", "Model improves with every\nnew customer added", ORANGE),
@@ -885,30 +984,30 @@ def s10_roadmap(prs):
             "milestone": "3 paying customers · ₹7.5L ARR",
         },
         {
-            "q": "Q1 2027", "theme": "PRODUCT SCALE", "accent": PURPLE,
-            "focus": "Placement engine\n+ self-serve onboarding",
-            "items": [
-                "Placement management module",
-                "Candidate + employer database",
-                "Self-serve signup + onboarding",
-                "Multi-branch support",
-                "Onboard 10 paying institutes",
-                "Referral / partner program",
-            ],
-            "milestone": "10 customers · ₹25L ARR",
-        },
-        {
-            "q": "Q2 2027", "theme": "AI MOAT", "accent": ORANGE,
-            "focus": "Call Intelligence\n+ model improvements",
+            "q": "Q1 2027", "theme": "PLATFORM & SCALE", "accent": PURPLE,
+            "focus": "Call Intelligence + Orbit Realty\nalpha launch",
             "items": [
                 "Call Intelligence (Whisper + GPT-4o)",
                 "AI coaching cards per sales call",
-                "ONNX model retrain on multi-customer data",
+                "Self-serve signup + onboarding",
+                "Multi-branch support",
+                "Onboard 10 paying institutes",
+                "Orbit Realty — alpha (5 real estate agencies)",
+            ],
+            "milestone": "10 Edu + 5 Realty · ₹30L ARR",
+        },
+        {
+            "q": "Q2 2027", "theme": "MULTI-VERTICAL", "accent": ORANGE,
+            "focus": "Orbit Realty GA\n+ Orbit Health beta",
+            "items": [
+                "Orbit Realty GA (20 agencies)",
+                "Orbit Health beta (5 clinics)",
+                "ONNX model retrain on cross-vertical data",
                 "API / integration marketplace",
-                "Onboard 20 paying institutes",
+                "Onboard 20 Edu institutes",
                 "Series A preparation",
             ],
-            "milestone": "20 customers · ₹50L ARR → Series A",
+            "milestone": "20 Edu + 20 Realty + 5 Health → Series A",
         },
     ]
 
@@ -962,7 +1061,7 @@ def s11_team(prs):
       size=Pt(13), color=LTGRAY)
 
     members = [
-        ("Founder / CEO", "Product & Strategy", "• Vision for InstituteOS\n• Deep domain knowledge in EdTech\n• Close relationship with Credo\n  (design partner)", BLUE),
+        ("Founder / CEO", "Product & Strategy", "• Vision for Orbit platform\n• Deep domain knowledge in EdTech\n• Close relationship with Credo\n  (design partner)", BLUE),
         ("CTO / Co-Founder", "[Add name]", "• Full-stack architecture\n• AI/ML system design\n• Built the Credo CRM foundation\n  from scratch", TEAL),
         ("Head of Sales", "[Hire with funding]", "• EdTech B2B sales\n• Institute network in Tamil Nadu\n• Targets: 20 customers in Yr 1", GREEN),
         ("AI / Backend Engineer", "[Hire with funding]", "• WhatsApp API integration\n• Call Intelligence (Whisper)\n• GPT-4o pipeline engineering", PURPLE),
@@ -1078,7 +1177,7 @@ def s12_ask(prs):
     # Contact / CTA
     rbox(slide, Inches(0.3), Inches(6.9), W - Inches(0.6), Inches(0.48),
          fill=BLUE, lc=BLUE)
-    c(slide, "murugesannec@gmail.com  ·  Let's build the operating system for India's training institutes.",
+    c(slide, "murugesannec@gmail.com  ·  Let's build the AI platform for every high-touch B2C sales business.",
       Inches(0.3), Inches(6.96), W - Inches(0.6), Inches(0.38),
       size=Pt(11), bold=True, color=WHITE)
 
@@ -1090,6 +1189,7 @@ def main():
     s1_cover(prs)
     s2_problem(prs)
     s3_solution(prs)
+    s3b_platform(prs)
     s4_how(prs)
     s5_ai(prs)
     s6_traction(prs)
@@ -1100,7 +1200,7 @@ def main():
     s11_team(prs)
     s12_ask(prs)
 
-    out = "/Users/murugesan/git-repos/instituteOS-product/pitch/InstituteOS_Investor_Pitch_2026.pptx"
+    out = "/Users/murugesan/git-repos/instituteOS-product/pitch/Orbit_Investor_Pitch_2026.pptx"
     prs.save(out)
     print(f"Saved: {out}  ({len(prs.slides)} slides)")
 

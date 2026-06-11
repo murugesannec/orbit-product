@@ -1,0 +1,11 @@
+# Temp Office lock files
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# OS
+.DS_Store
